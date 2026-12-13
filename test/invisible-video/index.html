@@ -58,6 +58,11 @@
       * without the extension -> right-click does nothing
       * with the extension activated -> the menu targets the correct element
         (image on invisible-video tiles, video on the visible-video tile)
+
+    the follow-up section reproduces the post viewer (spotlight snapshot page):
+    the media is disabled by the site and the right-click lands on a gesture
+    cover in a sibling branch, so hit-testing (with a temporary
+    pointer-events: all flip) is the only way to discover the media
   -->
 
   <h1>#66 invisible preview video over thumbnail (must not take over)</h1>
@@ -104,6 +109,26 @@
         <video src="sample.mp4" muted loop playsinline autoplay></video>
       </div>
       <span>opacity: 1</span>
+    </div>
+  </section>
+
+  <h1>#66 follow-up: media outside the event target's parent (must work)</h1>
+  <!-- like the post viewer on snapchat.com: the right-click lands on a gesture
+       cover that sits in a sibling branch, so the media is not in the event
+       target's parent; the media itself is disabled by the site
+       (pointer-events: none) and an invisible preview video is stacked over it -->
+  <section>
+    <div>
+      <div style="position: relative; width: 160px; height: 284px; background-color: #222">
+        <div class="tile" style="width: 100%; height: 100%">
+          <img src="thumb.svg" style="pointer-events: none">
+          <video src="sample.mp4" muted loop playsinline autoplay style="opacity: 0"></video>
+        </div>
+        <div style="position: absolute; inset: 0">
+          <div style="position: absolute; inset: 0"></div>
+        </div>
+      </div>
+      <span>right-click must target the image</span>
     </div>
   </section>
 

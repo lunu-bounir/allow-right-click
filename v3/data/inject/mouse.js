@@ -30,15 +30,14 @@
   };
 
   const unblock = e => {
-    // what if element is not clickable
-    for (const mv of (e.target.parentElement || e.target).querySelectorAll('img,canvas,video')) {
-      if (mv.tagName === 'VIDEO' && visible(mv) === false) {
-        continue;
-      }
-      elements.set(mv, mv.style['pointer-events']);
-      mv.style.setProperty('pointer-events', 'all', 'important');
-    }
+    // temporarily make every element hit-testable to also discover media that
+    // is disabled by the site (pointer-events: none) and is possibly outside
+    // the event target's subtree (snapchat.com post viewer, #66)
+    const flip = document.createElement('style');
+    flip.textContent = '*{pointer-events:all !important}';
+    document.documentElement.append(flip);
     const es = document.elementsFromPoint(e.clientX, e.clientY);
+    flip.remove();
 
     const imgs = [];
     const vids = [];
@@ -80,9 +79,21 @@
       e.dataset.igblock = true;
     };
 
+    // the flip is already removed here, so the site's pointer-events are back;
+    // only the selected element needs them re-applied inline for the menu
+    const enable = e => {
+      if (getComputedStyle(e).pointerEvents === 'none') {
+        elements.set(e, e.style['pointer-events']);
+        e.style.setProperty('pointer-events', 'all', 'important');
+      }
+    };
+
     if (vids.length) { // prefer video over image
       for (const e of es) {
         if (vids.includes(e) || npts.includes(e)) {
+          if (e.tagName === 'VIDEO') {
+            enable(e);
+          }
           e.focus();
           break;
         }
@@ -96,6 +107,9 @@
         imgs() {
           for (const e of es) {
             if (imgs.includes(e) || npts.includes(e)) {
+              if (e.tagName === 'IMG' || e.tagName === 'CANVAS') {
+                enable(e);
+              }
               e.focus();
               break;
             }

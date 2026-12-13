@@ -17,6 +17,7 @@
 // https://brickset.com/signup -> no paste context menu on email address
 // https://www.zhihu.com/market/pub/120050855/manuscript/1289617973419298816 -> user-select is blocked with remote stylesheet
 // https://www.snapchat.com/@bigdaddycolby -> right-click on a spotlight thumbnail (invisible preview video must not take over)
+// https://www.snapchat.com/@bigdaddycolby/CT-pg6yGTDi3hCqEia5xgAAAgc3FhbXphZWZiAaJqb597AaJqb5WJAAAAAA -> right-click on the post viewer (media is outside the event target's subtree and disabled by the site, #66)
 
 window.pointers = window.pointers || {
   run: new Set(),
