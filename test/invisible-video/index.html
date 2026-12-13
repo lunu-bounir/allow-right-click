@@ -53,6 +53,11 @@
     site: https://www.snapchat.com/@bigdaddycolby
     an invisible hover-preview video is stacked over spotlight thumbnails; it must
     not take over the context menu, otherwise "save image as" is unusable
+
+    like on the real site, the native context menu is blocked:
+      * without the extension -> right-click does nothing
+      * with the extension activated -> the menu targets the correct element
+        (image on invisible-video tiles, video on the visible-video tile)
   -->
 
   <h1>#66 invisible preview video over thumbnail (must not take over)</h1>
@@ -117,5 +122,11 @@
       <span>image only</span>
     </div>
   </section>
+
+  <!-- native context menu is blocked, same as on the site (snapchat.com);
+       the extension must re-enable it and target the correct element -->
+  <script>
+    document.addEventListener('contextmenu', e => e.preventDefault());
+  </script>
 </body>
 </html>
