@@ -4,6 +4,13 @@
   const controllers = new Set();
   const tmps = new Set();
 
+  // invisible media (e.g. hover-preview videos stacked over thumbnails) must
+  // stay non-interactive, otherwise they take over the context menu (#66)
+  const visible = e => {
+    const s = getComputedStyle(e);
+    return s.display !== 'none' && s.visibility !== 'hidden' && Number(s.opacity) > 0;
+  };
+
   const revert = reason => {
     // console.log('reverting', reason);
 
@@ -25,6 +32,9 @@
   const unblock = e => {
     // what if element is not clickable
     for (const mv of (e.target.parentElement || e.target).querySelectorAll('img,canvas,video')) {
+      if (mv.tagName === 'VIDEO' && visible(mv) === false) {
+        continue;
+      }
       elements.set(mv, mv.style['pointer-events']);
       mv.style.setProperty('pointer-events', 'all', 'important');
     }
@@ -39,7 +49,7 @@
       if ((e.src && e.tagName !== 'VIDEO') || e.tagName === 'CANVAS') {
         imgs.push(e);
       }
-      if (e.src && e.tagName === 'VIDEO') {
+      if (e.src && e.tagName === 'VIDEO' && visible(e)) {
         vids.push(e);
       }
       if (e.type && e.type.startsWith('text')) {
