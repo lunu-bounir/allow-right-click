@@ -190,7 +190,8 @@ chrome.runtime.onMessage.addListener((request, sender, response) => {
         const id = (Math.random() + 1).toString(36).substring(7);
         chrome.scripting.registerContentScripts([{
           allFrames: true,
-          matchOriginAsFallback: true,
+          // Chrome only accepts "matchOriginAsFallback" when the path is "/*" (#29)
+          matchOriginAsFallback: /^[^:]+:\/\/[^/]+\/\*$/.test(m),
           runAt: 'document_start',
           id: 'monitor-' + id,
           js: ['/data/monitor.js'],
