@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title></title>
+  <style>
+    body {
+      font-size: 13px;
+      font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+    }
+    h1 {
+      font-size: 100%;
+    }
+    /* Snapchat-like spotlight tile: thumbnail image with a preview video
+       (9:16) absolutely stacked on top of it */
+    .tile {
+      position: relative;
+      width: 160px;
+      height: 284px;
+      overflow: hidden;
+      background-color: #222;
+    }
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tile video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    section {
+      margin-bottom: 30px;
+    }
+    section > div {
+      display: inline-block;
+      margin-right: 20px;
+      text-align: center;
+    }
+    section > div > span {
+      display: block;
+      font-size: 11px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <!--
+    reproduction of https://github.com/lunu-bounir/allow-right-click.html/issues/66
+    site: https://www.snapchat.com/@bigdaddycolby
+    an invisible hover-preview video is stacked over spotlight thumbnails; it must
+    not take over the context menu, otherwise "save image as" is unusable
+  -->
+
+  <h1>#66 invisible preview video over thumbnail (must not take over)</h1>
+  <section>
+    <div>
+      <div class="tile">
+        <img src="thumb.svg">
+        <video src="sample.mp4" muted loop playsinline autoplay style="opacity: 0"></video>
+      </div>
+      <span>opacity: 0</span>
+    </div>
+  </section>
+
+  <h1>Other invisible variants (must not take over)</h1>
+  <section>
+    <div>
+      <div class="tile">
+        <img src="thumb.svg">
+        <video src="sample.mp4" muted loop playsinline autoplay style="display: none"></video>
+      </div>
+      <span>display: none</span>
+    </div>
+    <div>
+      <div class="tile">
+        <img src="thumb.svg">
+        <video src="sample.mp4" muted loop playsinline autoplay style="visibility: hidden"></video>
+      </div>
+      <span>visibility: hidden</span>
+    </div>
+    <div>
+      <div class="tile">
+        <img src="thumb.svg">
+        <video src="sample.mp4" muted loop playsinline autoplay hidden></video>
+      </div>
+      <span>hidden attribute</span>
+    </div>
+  </section>
+
+  <h1>Visible preview video over thumbnail (must take over)</h1>
+  <section>
+    <div>
+      <div class="tile">
+        <img src="thumb.svg">
+        <video src="sample.mp4" muted loop playsinline autoplay></video>
+      </div>
+      <span>opacity: 1</span>
+    </div>
+  </section>
+
+  <h1>Controls</h1>
+  <section>
+    <div>
+      <div class="tile">
+        <video src="sample.mp4" muted loop playsinline autoplay></video>
+      </div>
+      <span>video only</span>
+    </div>
+    <div>
+      <div class="tile">
+        <img src="thumb.svg">
+      </div>
+      <span>image only</span>
+    </div>
+  </section>
+</body>
+</html>

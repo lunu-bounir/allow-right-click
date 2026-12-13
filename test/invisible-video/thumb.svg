@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px"
+	 viewBox="0 0 58 58" style="enable-background:new 0 0 58 58;" xml:space="preserve">
+<rect x="0" y="0" style="fill:#8E44AD;" width="58" height="58"/>
+<circle style="fill:#F1C40F;" cx="44" cy="14" r="6"/>
+<polygon style="fill:#27AE60;" points="0,58 0,36 14,22 26,34 38,24 58,44 58,58 "/>
+<polygon style="fill:#2ECC71;" points="0,58 0,48 10,40 20,48 30,42 44,54 58,58 "/>
+<rect x="0" y="55" style="fill:#6B5B4B;" width="58" height="3"/>
+</svg>
