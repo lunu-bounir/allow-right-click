@@ -45,7 +45,8 @@ document.getElementById('save').addEventListener('click', async () => {
     try {
       await chrome.scripting.registerContentScripts([{
         id: 'test',
-        matchOriginAsFallback: true,
+        // Chrome only accepts "matchOriginAsFallback" when the path is "/*" (#29)
+        matchOriginAsFallback: /^[^:]+:\/\/[^/]+\/\*$/.test(m),
         js: ['/data/inject/test.js'],
         matches: [m]
       }]);
