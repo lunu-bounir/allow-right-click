@@ -9,6 +9,17 @@ body {
   margin: auto;
   width: min(100% - 2rem, 70rem);
 }
+header {
+  background-color: light-dark(#e5f8ff, #2d2e31);
+  text-align: center;
+  padding: 1ch;
+  margin-block: 10px;
+}
+header h1 {
+  margin: 0;
+  padding: 1em;
+  font-size: 1.25em;
+}
 select,
 button,
 input[type=submit],
@@ -34,6 +45,14 @@ textarea {
   display: block;
   padding: 5px;
   margin-block: 10px;
+}
+@supports (field-sizing: content) {
+  textarea {
+    field-sizing: content;
+    height: auto;
+    min-block-size: 3lh;
+    max-block-size: 50vh;
+  }
 }
 textarea,
 input[type=text],
