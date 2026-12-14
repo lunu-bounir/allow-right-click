@@ -33,7 +33,7 @@ textarea {
   box-sizing: border-box;
   display: block;
   padding: 5px;
-  margin-top: 10px;
+  margin-block: 10px;
 }
 textarea,
 input[type=text],

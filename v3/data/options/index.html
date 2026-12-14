@@ -17,9 +17,11 @@ example.com
 www.example.com
 http://example.com
 *.example.com
+example.com/sub/
 *://*.example.com/*
 " disabled></textarea>
 
+  <div class="note">Sub-path patterns (e.g. "example.com/sub/") do not cover sandboxed or "about:blank" frames.</div>
   <p>
     <input type="button" id="hostaccess-add" value="Allow Host Permission"/>
     <input type="button" id="hostaccess-remove" value="Remove Host Permission"/>
